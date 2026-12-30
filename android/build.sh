@@ -1,6 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
+SOUND=../mobile/modules/live-mic/android/src/main/java/com/simplepa/phonemic
+APP=src/com/simplepa/phonemic
 JAR=/usr/lib/android-sdk/platforms/android-23/android.jar
 rm -rf out && mkdir -p out/classes out/test res/drawable-xxxhdpi
 
@@ -18,13 +20,13 @@ d.rounded_rectangle((284, 584, 484, 620), 18, fill=w)
 im.resize((192, 192), Image.LANCZOS).save("res/drawable-xxxhdpi/icon.png")
 PY
 
-javac -d out/test src/com/simplepa/phonemic/{VoiceFilter,EchoGuard,BlockQueue,Pen,Geometry,Scene}.java test/com/simplepa/phonemic/*.java
+javac -d out/test $SOUND/{VoiceFilter,EchoGuard,BlockQueue}.java $APP/{Pen,Geometry,Scene}.java test/com/simplepa/phonemic/*.java
 java -cp out/test com.simplepa.phonemic.VoiceFilterTest
 espeak-ng -s 150 -w out/speech.wav "Good evening everyone, and thank you for coming. Please find a seat near the front. The food will be served shortly, after we have heard from our special guest, who has travelled a long way to be with us tonight."
 java -cp out/test com.simplepa.phonemic.SpeechTest out/speech.wav
 java -Djava.awt.headless=true -cp out/test com.simplepa.phonemic.Preview
 
-javac -Xlint:-options -source 8 -target 8 -bootclasspath "$JAR" -d out/classes src/com/simplepa/phonemic/*.java
+javac -Xlint:-options -source 8 -target 8 -bootclasspath "$JAR" -d out/classes $SOUND/*.java $APP/*.java
 dalvik-exchange --dex --min-sdk-version=23 --output=out/classes.dex out/classes
 aapt package -f -M AndroidManifest.xml -S res -I "$JAR" -F out/raw.apk
 (cd out && aapt add raw.apk classes.dex)
