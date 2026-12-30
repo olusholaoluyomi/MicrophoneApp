@@ -17,6 +17,8 @@ void mic_core_pull(mic_core *m, float *out, int frames);
 float mic_core_level(mic_core *m);
 int mic_core_gaps(mic_core *m);
 int mic_core_buffer_ms(mic_core *m);
+/// Learned echo delay, or -1 while unknown.
+int mic_core_echo_ms(mic_core *m);
 
 #ifdef __cplusplus
 }

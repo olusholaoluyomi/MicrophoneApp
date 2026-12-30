@@ -38,7 +38,7 @@ int main(int c, char **v) {
             mic_core_pull(a, oa, 200); mic_core_pull(b, ob, 200);
             for (int k = 0; k < 200; k++) { ea += oa[k] * oa[k]; eb += ob[k] * ob[k]; }
         }
-        check(g ? "speech kept, guard 60%" : "speech kept, guard 30%", eb / ea > 0.98, eb / ea);
+        check(g ? "speech kept, guard 60%" : "speech kept, guard 30%", eb / ea > 0.94, eb / ea);
         check("no gaps when steady", mic_core_gaps(b) == 0, mic_core_gaps(b));
         mic_core_destroy(a); mic_core_destroy(b);
     }

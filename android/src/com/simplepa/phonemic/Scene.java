@@ -14,7 +14,7 @@ final class Scene {
     int mode = CONNECT;
     float level;
     String speaker = "";
-    float mic = 0.25f, echo = 0.3f;
+    float mic = 0.25f, echo = 0.6f;
     int dragging = -1;             // 0 mic level, 1 echo guard
     boolean pressed;
     float pullX, pullY;            // finger offset from where it went down
@@ -27,7 +27,7 @@ final class Scene {
     private final Spring enter = new Spring(0, 90, 13);
     private final Spring livePart = new Spring(0, 120, 16), readyPart = new Spring(0, 120, 18);
     private final Spring[] grab = {new Spring(0, 260, 18), new Spring(0, 260, 18)};
-    private final Spring[] knob = {new Spring(0.25f, 300, 24), new Spring(0.3f, 300, 24)};
+    private final Spring[] knob = {new Spring(0.25f, 300, 24), new Spring(0.6f, 300, 24)};
     private final float[] bars = new float[BARS];
     private float barClock;
     private final float[] ripple = {9, 9, 9, 9};

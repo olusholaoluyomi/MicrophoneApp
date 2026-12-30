@@ -33,6 +33,8 @@ public final class LiveMic extends Thread {
     private volatile String captureError;
     private volatile int bufferMs;
     private volatile int gaps;
+    private volatile int echoMs = -1;
+    private volatile int volume = 100;
     private volatile float level;
 
     public LiveMic(AudioDeviceInfo input, AudioDeviceInfo output, int preferredRate,
@@ -60,7 +62,7 @@ public final class LiveMic extends Thread {
 
     /** Short text for troubleshooting. */
     public String health() {
-        return "Buffer " + bufferMs + " ms, gaps " + gaps;
+        return "Echo " + (echoMs < 0 ? "?" : echoMs) + " ms, volume " + volume + "%, gaps " + gaps;
     }
 
     public void finish() {
@@ -109,15 +111,22 @@ public final class LiveMic extends Thread {
             for (int sent = 0; sent + block <= frames; sent += block) write(track, buf);
 
             VoiceFilter filter = new VoiceFilter(rate, 120);
-            EchoGuard echo = new EchoGuard();
+            EchoRemover echo = new EchoRemover(rate);
+            HowlBreaker howl = new HowlBreaker();
             int seen = underruns(track);
             int sinceCheck = 0;
             while (running && queue.take(buf)) {
-                echo.process(buf, block, guard);
-                level = filter.process(buf, block, gain);
+                float strength = guard, wanted = gain;
+                echo.clean(buf, strength);
+                float safe = echo.safeGain(wanted, strength);
+                level = filter.process(buf, block, safe);
+                howl.process(buf);
+                echo.sent(buf);
                 write(track, buf);
                 if (++sinceCheck >= 25) {
                     sinceCheck = 0;
+                    echoMs = echo.delayMs();
+                    volume = Math.round(howl.percent() * (wanted > 0 ? safe / wanted : 1));
                     int now = underruns(track);
                     if (now > seen) {
                         gaps += now - seen;

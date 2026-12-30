@@ -62,7 +62,7 @@ final class StageView extends ViewGroup {
         });
         talk.setOnTouchListener(new Squeeze());
         mic = bar(context, 0, "Mic level", 400, 100);
-        echo = bar(context, 1, "Echo guard", 100, 30);
+        echo = bar(context, 1, "Echo guard", 100, 60);
         addView(chip);
         addView(talk);
         addView(mic);

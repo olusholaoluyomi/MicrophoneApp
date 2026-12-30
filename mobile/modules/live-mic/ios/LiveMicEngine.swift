@@ -14,7 +14,7 @@ final class LiveMicEngine {
   private let lock = NSLock() // guards core, gain and guardLevel
   private var core: OpaquePointer?
   private var gain: Float = 1
-  private var guardLevel: Float = 0.3
+  private var guardLevel: Float = 0.6
   private var engine: AVAudioEngine?
   private var observers: [NSObjectProtocol] = []
 
@@ -33,7 +33,7 @@ final class LiveMicEngine {
 
   var health: String {
     lock.withLock {
-      core.map { "Buffer \(mic_core_buffer_ms($0)) ms, gaps \(mic_core_gaps($0))" } ?? ""
+      core.map { "Echo \(mic_core_echo_ms($0)) ms, buffer \(mic_core_buffer_ms($0)) ms, gaps \(mic_core_gaps($0))" } ?? ""
     }
   }
 

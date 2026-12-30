@@ -20,10 +20,11 @@ d.rounded_rectangle((284, 584, 484, 620), 18, fill=w)
 im.resize((192, 192), Image.LANCZOS).save("res/drawable-xxxhdpi/icon.png")
 PY
 
-javac -d out/test $SOUND/{VoiceFilter,EchoGuard,BlockQueue}.java $APP/{Pen,Geometry,Scene}.java test/com/simplepa/phonemic/*.java
+javac -d out/test $SOUND/{VoiceFilter,EchoRemover,HowlBreaker,BlockQueue}.java $APP/{Pen,Geometry,Scene}.java test/com/simplepa/phonemic/*.java
 java -cp out/test com.simplepa.phonemic.VoiceFilterTest
-espeak-ng -s 150 -w out/speech.wav "Good evening everyone, and thank you for coming. Please find a seat near the front. The food will be served shortly, after we have heard from our special guest, who has travelled a long way to be with us tonight."
+espeak-ng -m -v en+f3 -s 165 -w out/speech.wav "Good evening everyone, and thank you for coming. <break time='700ms'/> Please find a seat near the front. <break time='900ms'/> The food will be served shortly, after we have heard from our special guest, who has travelled a long way to be with us tonight. <break time='800ms'/> If you came by car, please move it from the gate. <break time='600ms'/> Now, let us welcome our host, and give a big round of applause! <break time='900ms'/> My people, I greet you all. It is a joy to see so many faces here. <break time='700ms'/> We started this family meeting ten years ago, with only six chairs and one small table. <break time='900ms'/> Look at us today. Thank you, and God bless you."
 java -cp out/test com.simplepa.phonemic.SpeechTest out/speech.wav
+java -cp out/test com.simplepa.phonemic.RoomTest out/speech.wav
 java -Djava.awt.headless=true -cp out/test com.simplepa.phonemic.Preview
 
 javac -Xlint:-options -source 8 -target 8 -bootclasspath "$JAR" -d out/classes $SOUND/*.java $APP/*.java

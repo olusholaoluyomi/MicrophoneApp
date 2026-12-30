@@ -28,11 +28,12 @@ Download `android/PhoneMicPA.apk` on a phone with Android 6 or newer and open it
 | Sound file | Job |
 | --- | --- |
 | `android/.../LiveMic.java` | Android: mic to speaker, on separate threads, with a buffer that grows if sound breaks |
-| `android/.../EchoGuard.java`, `VoiceFilter.java` | Android: softens returning echo, cuts rumble, limits loud peaks |
+| `android/.../EchoRemover.java` | Android: learns the speaker's delay and removes its sound from the mic |
+| `android/.../HowlBreaker.java`, `VoiceFilter.java` | Android: stops howling, cuts rumble, limits loud peaks |
 | `ios/LiveMicEngine.swift` | iPhone: mic to speaker |
-| `ios/MicCore.c` | iPhone: the same echo guard, filter and buffering. Keep it in step with the Java files |
+| `ios/MicCore.c` | iPhone: the same echo remover, howl breaker, filter and buffering. Keep it in step with the Java files |
 
-Hold the speaker name while live to see the buffer size and how many gaps there have been.
+Hold the speaker name while live to see the echo delay it has learned and how many gaps there have been.
 
 ## Release builds from `mobile/`
 

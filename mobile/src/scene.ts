@@ -39,7 +39,7 @@ export class Scene {
   level = 0;
   speaker = '';
   mic = 0.25;
-  echo = 0.3;
+  echo = 0.6;
   dragging = -1; // 0 mic level, 1 echo guard
   pressed = false;
   pullX = 0; // finger offset from where it went down
@@ -58,7 +58,7 @@ export class Scene {
   private livePart = new Spring(0, 120, 16);
   private readyPart = new Spring(0, 120, 18);
   private grab = [new Spring(0, 260, 18), new Spring(0, 260, 18)];
-  private knob = [new Spring(0.25, 300, 24), new Spring(0.3, 300, 24)];
+  private knob = [new Spring(0.25, 300, 24), new Spring(0.6, 300, 24)];
   private bars = new Float32Array(BARS);
   private barClock = 0;
   private ripple = [9, 9, 9, 9];
