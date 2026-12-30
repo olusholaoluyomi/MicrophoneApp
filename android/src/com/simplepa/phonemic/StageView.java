@@ -16,6 +16,7 @@ final class StageView extends ViewGroup {
     interface Host {
         void onTalk();
         void onSpeaker();
+        void onHealth();
         void onLevels(float gain, float guard);
         float liveLevel();
     }
@@ -44,6 +45,13 @@ final class StageView extends ViewGroup {
                 StageView.this.host.onSpeaker();
             }
         });
+        chip.setOnLongClickListener(new OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                StageView.this.host.onHealth();
+                return true;
+            }
+        });
         talk = new Target(context);
         talk.setOnClickListener(new OnClickListener() {
             @Override
@@ -54,7 +62,7 @@ final class StageView extends ViewGroup {
         });
         talk.setOnTouchListener(new Squeeze());
         mic = bar(context, 0, "Mic level", 400, 100);
-        echo = bar(context, 1, "Echo guard", 100, 60);
+        echo = bar(context, 1, "Echo guard", 100, 30);
         addView(chip);
         addView(talk);
         addView(mic);

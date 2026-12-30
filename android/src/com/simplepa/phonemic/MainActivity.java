@@ -126,7 +126,7 @@ public class MainActivity extends Activity implements LiveMic.Listener, StageVie
 
     @Override
     public float liveLevel() {
-        return session == null ? 0 : session.level;
+        return session == null ? 0 : session.level();
     }
 
     @Override
@@ -161,7 +161,7 @@ public class MainActivity extends Activity implements LiveMic.Listener, StageVie
         }
         stage.note("");
         sessionOutput = out;
-        session = new LiveMic(builtInMic(), out, stage.gain(), stage.guard(), this);
+        session = new LiveMic(builtInMic(), out, outputRate(), stage.gain(), stage.guard(), this);
         session.start();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         refresh();
@@ -185,6 +185,20 @@ public class MainActivity extends Activity implements LiveMic.Listener, StageVie
                 if (session == ended) stopLive(error == null ? "" : error);
             }
         });
+    }
+
+    private int outputRate() {
+        String s = audio.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE);
+        try {
+            return s == null ? 48000 : Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return 48000;
+        }
+    }
+
+    @Override
+    public void onHealth() {
+        stage.note(session == null ? "Go live, then hold here" : session.health());
     }
 
     private void refresh() {

@@ -18,9 +18,10 @@ d.rounded_rectangle((284, 584, 484, 620), 18, fill=w)
 im.resize((192, 192), Image.LANCZOS).save("res/drawable-xxxhdpi/icon.png")
 PY
 
-javac -d out/test src/com/simplepa/phonemic/{VoiceFilter,EchoGuard,Pen,Geometry,Scene}.java test/com/simplepa/phonemic/*.java
+javac -d out/test src/com/simplepa/phonemic/{VoiceFilter,EchoGuard,BlockQueue,Pen,Geometry,Scene}.java test/com/simplepa/phonemic/*.java
 java -cp out/test com.simplepa.phonemic.VoiceFilterTest
-java -cp out/test com.simplepa.phonemic.EchoGuardTest
+espeak-ng -s 150 -w out/speech.wav "Good evening everyone, and thank you for coming. Please find a seat near the front. The food will be served shortly, after we have heard from our special guest, who has travelled a long way to be with us tonight."
+java -cp out/test com.simplepa.phonemic.SpeechTest out/speech.wav
 java -Djava.awt.headless=true -cp out/test com.simplepa.phonemic.Preview
 
 javac -Xlint:-options -source 8 -target 8 -bootclasspath "$JAR" -d out/classes src/com/simplepa/phonemic/*.java
